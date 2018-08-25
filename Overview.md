@@ -1,4 +1,3 @@
-
 # netXpert 0.9.8
 #### library for efficient spatial network analysis
 
@@ -56,4 +55,4 @@ The goal of netxpert is to prove that network analysis on big datasets can be im
 *   Boost 1.57
 
 ## <a class="anchor" id="process"></a>Process documentation
-![My image](sommergis.github.com/netxpert/doc/img/netxpert_process.png)
+![](https://github.com/sommergis/netxpert/blob/better-net/doc/img/netxpert_process.png)

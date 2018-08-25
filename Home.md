@@ -2,18 +2,6 @@
 #### library for efficient spatial network analysis
 
 ## Overview
-
-### Table of Contents
-
-*   [Overview](#s_overview)
-    *   [Solver](#solver)
-    *   [Features](#features)
-    *   [Performance](#performance)
-    *   [Dependencies](#dependencies)
-    *   [Process](#process)
-
-# <a class="anchor" id="s_overview"></a>Overview
-
 The goal of netxpert is to prove that network analysis on big datasets can be improved regarding performance and functionality compared to existing GIS packages.  
 
 ## <a class="anchor" id="solver"></a>Solver

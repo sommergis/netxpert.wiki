@@ -1,0 +1,128 @@
+# Dependencies
+
+The following third party libraries have to be installed in order to compile netxpert.
+* cereal
+* FileGDBAPI 1.4
+* GEOS 3.4.2
+* LEMON 1.3.1
+* SpatiaLite 4.3.0
+* SQliteCPP 1.3.0
+* SQLite Amalgamation 3.9.2
+* Boost 1.57
+
+optional: modified version of lemon-contrib (for contraction hierarchies)
+
+# Macros
+
+The following macros have to be defined in the compiling environment in order to compile netxpert properly.
+    `SQLITE_ENABLE_RTREE=1`
+    `SQLITECPP_ENABLE_ASSERT_HANDLER`
+    `LEMON_ONLY_TEMPLATES=1` (This macro is needed for DEBUG compiling (=without optimizations))
+
+Furthermore there are special netxpert macros that enable or disable certain features in netxpert.
+    `NETX_WEB`
+This Macro is for compiling a version on netxpert to deploy on a web service. It will set some aggressive SQLite optimzations and ensure that netxpert will run single threaded. It is more safely to run web services single threaded per web service process. The embedding service framework may scale according to the work load per process or per thread but internally netxpert will be single threaded.
+
+    `NETX_ENABLE_CONTRACTION_HIERARCHIES`
+Contraction hierarchies are experimental at the moment. This macro enables the compilation against the LEMON contrib module CH from Daniel Gobor which has been modified.
+
+## Compiler Flags
+### Linux with GCC
+
+**Release Mode:**
+`g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -O2 -std=c++14`
+
+**Debug Mode:**
+`g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -std=c++14 -g -DDEBUG`
+
+**SWIG**
+SWIG has to be called in the compiling chain before linking it all together to a single library.
+`swig -c++ -python -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file`
+
+**Linker:**
+The following will set the path to search for the netxpert library.
+`-Wl,-rpath=/usr/local/lib/netxpert`
+
+### Windows with VC++
+
+#### Prerequisites
+
+  * compile geos_static
+     **DEBUG**
+
+`    /GS /TP /analyze- /W4 /Zc:wchar_t /I"C:\dev\netxpert\libs\geos-3.4.2\include" /I"C:\dev\netxpert\libs\geos-3.4.2\build\capi" /I"C:\dev\netxpert\libs\geos-3.4.2\build\include" /Zi /Gm- /Od /Ob0 /Fd"geos-static.dir\Debug\vc120.pdb" /fp:precise /D "WIN32" /D "_WINDOWS" /D "_DEBUG" /D "GEOS_INLINE" /D "CMAKE_INTDIR=\"Debug\"" /D "_MBCS" /errorReport:prompt /WX- /Zc:forScope /RTC1 /GR /Gd /Oy- /MDd /Fa"Debug/" /EHsc /nologo /Fo"geos-static.dir\Debug\" /Fp"geos-static.dir\Debug\libgeos.pch" /D "NOMINMAX"`
+
+      **RELEASE**
+
+`    /GS /TP /analyze- /W4 /Zc:wchar_t /I"C:\dev\netxpert\libs\geos-3.4.2\include" /I"C:\dev\netxpert\libs\geos-3.4.2\build\capi" /I"C:\dev\netxpert\libs\geos-3.4.2\build\include" /Gm- /O2 /Ob2 /Fd"geos-static.dir\Release\vc120.pdb" /fp:precise /D "WIN32" /D "_WINDOWS" /D "NDEBUG" /D "GEOS_INLINE" /D "CMAKE_INTDIR=\"Release\"" /D "_MBCS" /errorReport:prompt /WX- /Zc:forScope /GR /Gd /Oy- /MD /Fa"Release/" /EHsc /nologo /Fo"geos-static.dir\Release\" /Fp"geos-static.dir\Release\libgeos.pch" /D "NOMINMAX"`
+
+  * install boost
+
+  * compile geos.dll
+
+    **DEBUG**
+
+`    /GS /TP /analyze- /W4 /Zc:wchar_t /I"C:\dev\netxpert\libs\geos-3.4.2\include" /I"C:\dev\netxpert\libs\geos-3.4.2\build\capi" /I"C:\dev\netxpert\libs\geos-3.4.2\build\include" /Zi /Gm- /Od /Ob0 /Fd"geos.dir\Debug\vc120.pdb" /fp:precise /D "WIN32" /D "_WINDOWS" /D "_DEBUG" /D "GEOS_INLINE" /D "CMAKE_INTDIR=\"Debug\"" /D "GEOS_DLL_EXPORT" /D "_WINDLL" /D "_MBCS" /D "NOMINMAX" /errorReport:prompt /WX- /Zc:forScope /RTC1 /GR /Gd /Oy- /MDd /Fa"Debug/" /EHsc /nologo /Fo"geos.dir\Debug\" /Fp"geos.dir\Debug\geos.pch"`
+
+     **RELEASE**
+
+`    /GS /TP /analyze- /W4 /Zc:wchar_t /I"C:\dev\netxpert\libs\geos-3.4.2\include" /I"C:\dev\netxpert\libs\geos-3.4.2\build\capi" /I"C:\dev\netxpert\libs\geos-3.4.2\build\include" /Gm- /O2 /Ob2 /Fd"geos.dir\Release\vc120.pdb" /fp:precise /D "WIN32" /D "_WINDOWS" /D "NDEBUG" /D "GEOS_INLINE" /D "CMAKE_INTDIR=\"Release\"" /D "GEOS_DLL_EXPORT" /D "_WINDLL" /D "_MBCS" /D "NOMINMAX" /errorReport:prompt /WX- /Zc:forScope /GR /Gd /Oy- /MD /Fa"Release/" /EHsc /nologo /Fo"geos.dir\Release\" /Fp"geos.dir\Release\geos.pch"`
+
+### Compiling netxpert
+
+** DEBUG - Win32**
+`/GS /TP /analyze- /W3 /Zc:wchar_t /I"C:\dev\netxpert\include" /I"D:\dev\winboost"`
+`/I"C:\dev\netxpert\libs" /I"C:\dev\netxpert\libs\geos-3.4.2\include" /ZI /Gm /Od /Fd"Debug\vc120.pdb"`
+`/fp:precise /D "WIN32" /D "_DEBUG" /D "SQLITE_ENABLE_RTREE=1" /D "SQLITECPP_ENABLE_ASSERT_HANDLER"`
+`/D "_UNICODE" /D "UNICODE" /errorReport:prompt /WX- /Zc:forScope /RTC1 /Gd /Oy- /MDd /Fa"Debug\"`
+`/EHsc /nologo /Fo"Debug\" /Fp"Debug\NetXpert.pch"`
+
+** Linker**
+`/OUT:"C:\dev\netxpert\Debug\NetXpert.lib" "geos.lib" "FileGDBAPI.lib" /NOLOGO`
+`/LIBPATH:"D:\dev\winboost\lib32-msvc-12.0" /LIBPATH:"C:\dev\netxpert\libs\geos-3.4.2\build\lib\Debug"`
+`/LIBPATH:"C:\dev\1_libs\FileGDBAPI\lib"`
+
+**Deployment**
+Copy the following DLLs into the out folder containing the netxpert library.
+* msvcp120d.dll
+* msvcr120d.dll
+* geos.dll
+* FileGDBAPI.dll SpatiaLite
+* libfreexl-1.dll
+* libgcc_s_dw2-1.dll
+* libgeos_c-1.dll
+* libgeos-3-3-1.dll
+* libgeos-3-4-0dev.dll
+* libiconv-2.dll
+* libproj-0.dll
+* libspatialite-4.dll
+* libsqlite3-0.dll
+* libstdc++-6.dll
+
+### RELEASE - Win32
+`/GS /analyze- /W3 /Zc:wchar_t /I"C:\dev\netxpert\include" /I"D:\dev\winboost" /I"C:\dev\netxpert\libs"`
+`/I"C:\dev\netxpert\libs\geos-3.4.2\include" /Zi /Gm- /O2 /Fd"Release\vc120.pdb" /fp:precise /D "WIN32"`
+`/D "NDEBUG" /D "SQLITE_ENABLE_RTREE=1" /D "SQLITECPP_ENABLE_ASSERT_HANDLER" /D "_UNICODE" /D "UNICODE"`
+`/errorReport:prompt /WX- /Zc:forScope /Gd /Oy- /MD /Fa"Release\" /EHsc /nologo /Fo"Release\" /Fp"Release\NetXpert.pch"`
+
+**Linker**
+`/OUT:"C:\dev\netxpert\Release\NetXpert.lib" "geos.lib" "FileGDBAPI.lib" /NOLOGO`
+`/LIBPATH:"D:\dev\winboost\lib32-msvc-12.0" /LIBPATH:"C:\dev\netxpert\libs\geos-3.4.2\build\lib\Release"`
+`/LIBPATH:"C:\dev\1_libs\FileGDBAPI\lib"`
+
+**Deployment**
+Copy the following DLLs into the out folder containing the netxpert library.
+* msvcp120.dll
+* msvcr120.dll
+* geos.dll
+* FileGDBAPI.dll SpatiaLite
+* libfreexl-1.dll
+* libgcc_s_dw2-1.dll
+* libgeos_c-1.dll
+* libgeos-3-3-1.dll
+* libgeos-3-4-0dev.dll
+* libiconv-2.dll
+* libproj-0.dll
+* libspatialite-4.dll
+* libsqlite3-0.dll
+* libstdc++-6.dll

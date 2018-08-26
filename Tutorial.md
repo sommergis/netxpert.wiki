@@ -97,7 +97,7 @@ You **must** provide netxpert with a configuration. This can be done by passing 
 
 ## Network
 The network is stored in netxpert in a graph structure, because the solvers do their computations on a node-arc representation without the geometries of a spatial network. See also <a href="https://en.wikipedia.org/wiki/Graph_(discrete_mathematics)"> Wikipedia on this topic.</a><br>
-You can build a network with the information of a node-arc representation (and its from and to nodes) with the netxpert Class \ref netxpert::NetworkBuilder in section \ref networkbuilder. If you already have a dataset of line geometries that also has the fromNode and toNode structure go on reading.
+You can build a network with the information of a node-arc representation (and its from and to nodes) with the netxpert Class `netxpert::NetworkBuilder` in section networkbuilder. If you already have a dataset of line geometries that also has the fromNode and toNode structure go on reading.
 
 Just make sure these attributes exist (you can configure the attribute names in the netxpert config):
 * arc primary key with an index (e.g. pk_uid)

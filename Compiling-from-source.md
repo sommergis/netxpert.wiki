@@ -2,24 +2,32 @@
 Most important: netXpert python bindings are still for Python 2.7.
 
 The following third party libraries are included in the netxpert repository in /libs:
-* cereal
-* ESRI FileGDBAPI 1.5 (FileGDB_API_1_5_1-64gcc51 for Linux)
-* GEOS 3.6.3
-* LEMON 1.3.1
-* SQliteCPP 1.3.0
-* SQLite Amalgamation 3.9.2
+* [cereal](https://github.com/USCiLab/cereal)
+* [ESRI FileGDBAPI 1.5.1](https://github.com/Esri/file-geodatabase-api/tree/master/FileGDB_API_1.5.1)
+  * Linux: FileGDB_API_1_5_1-64gcc51
+* [GEOS 3.6.3](https://trac.osgeo.org/geos)
+* [LEMON 1.3.1](https://lemon.cs.elte.hu/trac/lemon/wiki/Downloads)
+* [SQliteCPP 1.3.0](https://github.com/SRombauts/SQLiteCpp)
+* [SQLite Amalgamation 3.9.2](https://www.sqlite.org/download.html)
 
 In order to compile netxpert you have to install these components:
-* SpatiaLite > 4.3.0:  **mod_spatialite**  [explanation of mod_spatialite vs libspatialite](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=mod_spatialite)
-* Boost > 1.57 (filesystem, timer)
-* SWIG > 2.0
-* Codeblocks as IDE
+* [SpatiaLite > 4.3.0](https://www.gaia-gis.it/fossil/libspatialite/index):  **mod_spatialite**  [explanation of mod_spatialite vs libspatialite](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=mod_spatialite)
+* [Boost > 1.57](https://www.boost.org/)
+* [SWIG > 2.0](http://www.swig.org/)
+
+You may choose your IDE or compiling environment as you will. We use Codeblocks IDE and so the compiling chain is explained with it.
+* [Codeblocks IDE](http://www.codeblocks.org/)
 
 ## Installing prerequisites
 ### Debian/Ubuntu
 ```
-sudo apt install libboost-dev python2.7-dev swig codeblocks libsqlite3-mod-spatialite
+sudo apt install libboost-dev python2.7-dev swig libsqlite3-mod-spatialite
 ```
+optional:
+```
+sudo apt install codeblocks
+```
+
 * compile GEOS
 ```
 cd libs/geos-3.6.3

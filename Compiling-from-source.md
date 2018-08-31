@@ -1,16 +1,50 @@
 # Dependencies
+Most important: netXpert python bindings are still for Python 2.7.
 
-The following third party libraries have to be installed in order to compile netxpert.
+The following third party libraries are included in the netxpert repository in /libs:
 * cereal
-* FileGDBAPI 1.4
-* GEOS 3.4.2
+* ESRI FileGDBAPI 1.5
+* GEOS 3.6.3
 * LEMON 1.3.1
-* SpatiaLite 4.3.0
 * SQliteCPP 1.3.0
 * SQLite Amalgamation 3.9.2
-* Boost 1.57
 
-optional: modified version of lemon-contrib (for contraction hierarchies)
+In order to compile netxpert you have to install these components:
+* SpatiaLite > 4.3.0:  **mod_spatialite**  [explanation of mod_spatialite vs libspatialite](https://www.gaia-gis.it/fossil/libspatialite/wiki?name=mod_spatialite)
+* Boost > 1.57 (filesystem, timer)
+* SWIG > 2.0
+* Codeblocks as IDE
+
+## Installing prerequisites
+### Debian/Ubuntu
+```
+sudo apt install libboost-dev python2.7-dev swig codeblocks libsqlite3-mod-spatialite
+```
+* compile GEOS
+```
+cd libs/geos-3.6.3
+./configure
+make
+sudo make install
+```
+* copy libfgdbunixrtl.so and libFGDBAPI.so from libs/FileGDB_API/lib to /usr/local/lib
+* run ldconfig with `sudo ldconfig`
+* configure swig call in codeblocks (environments -> last register -> advanced -> configure extension for *.i)
+<br>
+
+change
+```
+swig -c++ -lua -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file
+```
+
+to
+```
+swig -c++ -python -threads -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file
+```
+
+### Windows
+
+**TODO**
 
 # Macros
 
@@ -37,20 +71,20 @@ Contraction hierarchies are experimental at the moment. This macro enables the c
 
 **Release Mode:**
 
-```g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -O2 -std=c++14```
+```g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -O2```
 
 **Debug Mode:**
 
-```g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -std=c++14 -g -DDEBUG```
+```g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -g -DDEBUG```
 
 **SWIG** has to be called in the compiling chain before linking it all together to a single library.
 
-```swig -c++ -python -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file```
+```swig -c++ -python -threads -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file```
 
 **Linker:**
 The following will set the path to search for the netxpert library.
 
-```-Wl,-rpath=/usr/local/lib/netxpert```
+```-Wl,-rpath=/usr/local/lib```
 
 ### Windows with VC++
 

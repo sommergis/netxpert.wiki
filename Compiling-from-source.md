@@ -3,7 +3,7 @@ Most important: netXpert python bindings are still for Python 2.7.
 
 The following third party libraries are included in the netxpert repository in /libs:
 * cereal
-* ESRI FileGDBAPI 1.5
+* ESRI FileGDBAPI 1.5 (FileGDB_API_1_5_1-64gcc51 for Linux)
 * GEOS 3.6.3
 * LEMON 1.3.1
 * SQliteCPP 1.3.0

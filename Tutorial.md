@@ -10,22 +10,22 @@ The shared library _pynetxpert.so or _pynetxpert.pyd has dependencies to other l
 ```shell
   $ ldd _pynetxpert.so
 
-        linux-vdso.so.1 =>  (0x00007fff45d23000)
-	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f83eab26000)
-	libpython2.7.so.1.0 => /usr/lib/x86_64-linux-gnu/libpython2.7.so.1.0 (0x00007f83ea598000)
-	libFileGDBAPI.so => /usr/local/lib/netxpert/libFileGDBAPI.so (0x00007f83e92dc000)
-	libgeos-3.4.2.so => /usr/local/lib/netxpert/libgeos-3.4.2.so (0x00007f83e8f38000)
-	libstdc++.so.6 => ./libstdc++.so.6 (0x00007f83e8c34000)
-	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f83e892b000)
-	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f83e8709000)
-	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f83e84f3000)
-	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f83e82d6000)
-	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f83e7f0c000)
-	/lib64/ld-linux-x86-64.so.2 (0x00007f83eb26b000)
-	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f83e7cf2000)
-	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f83e7aef000)
-	libfgdbunixrtl.so => /usr/local/lib/netxpert/libfgdbunixrtl.so (0x00007f83e7895000)
-	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f83e768d000)
+  	linux-vdso.so.1 (0x00007ffc0d9e4000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f6c9e734000)
+	libpython2.7.so.1.0 => /usr/lib/x86_64-linux-gnu/libpython2.7.so.1.0 (0x00007f6c9e1b7000)
+	libFileGDBAPI.so => /usr/local/lib/libFileGDBAPI.so (0x00007f6c9cefb000)
+	libgeos-3.6.3.so => /usr/local/lib/libgeos-3.6.3.so (0x00007f6c9cb4a000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f6c9c7bc000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6c9c41e000)
+	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f6c9c1ee000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f6c9bfd6000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f6c9bdb7000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6c9b9c6000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f6c9ee34000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6c9b7a9000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007f6c9b5a6000)
+	libfgdbunixrtl.so => /usr/local/lib/libfgdbunixrtl.so (0x00007f6c9b34c000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007f6c9b144000)
 ```
 
 If any library is not found `ldd` will return "not found".

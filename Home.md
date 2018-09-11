@@ -34,13 +34,13 @@ The goal of netxpert is to prove that network analysis on big datasets can be im
 ## <a class="anchor" id="dependencies"></a>Dependencies
 
 *   cereal
-*   FileGDBAPI 1.4
-*   GEOS 3.4.2
+*   FileGDBAPI 1.5.1
+*   GEOS 3.6.3
 *   LEMON 1.3.1
 *   SpatiaLite 4.3.0
 *   SQliteCPP 1.3.0
 *   SQLite Amalgamation 3.9.2
-*   Boost 1.57
+*   Boost >1.57
 
 ## <a class="anchor" id="process"></a>Process documentation
 ![](https://github.com/sommergis/netxpert/blob/better-net/doc/img/netxpert_process.png)

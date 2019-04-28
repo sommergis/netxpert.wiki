@@ -1,5 +1,5 @@
 # Dependencies
-Most important: netXpert python bindings are still for Python 2.7.
+netXpert python bindings maybe compiled for Python 2.7 or Python 3.6. Just follow the described instructions in the SWIG section.
 
 The following third party libraries are included in the netxpert repository in /libs:
 * [cereal](https://github.com/USCiLab/cereal)

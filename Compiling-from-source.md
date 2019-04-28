@@ -86,6 +86,9 @@ Contraction hierarchies are experimental at the moment. This macro enables the c
 ```g++ -Wfatal-errors -Wall -std=c++14 -m64 -fexceptions -fPIC -fopenmp -Wno-unknown-pragmas -Wno-deprecated -Wno-effc++ -DSQLITE_ENABLE_RTREE=1 -DSQLITECPP_ENABLE_ASSERT_HANDLER -DLEMON_ONLY_TEMPLATES=1 -DNETX_ENABLE_CONTRACTION_HIERARCHIES -DNETX_WEB -g -DDEBUG```
 
 **SWIG** has to be called in the compiling chain before linking it all together to a single library.
+ 
+**Python Version**
+  There is no need to add the -py3 switch for SWIG. Just make sure you point to the Python include directory (/usr/include/python2.7 or /usr/include/python3.6) and the library in the linker (e.g. lpython2.7 or lpython3.6m) section of the version you want to support.
 
 ```swig -c++ -python -threads -o $file_dir/$file_name_wrap.cpp -outdir $file_dir $file```
 
